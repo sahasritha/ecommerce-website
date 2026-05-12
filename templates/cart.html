@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="cart-panel">
+        <div class="section-title">
+            <h2>Your Cart</h2>
+            <span>{{ cart|length }} items</span>
+        </div>
+
+        {% if cart %}
+            <ul class="cart-list">
+                {% for item in cart %}
+                    <li>
+                        <div>
+                            <strong>{{ item.name }}</strong>
+                            <p>{{ item.category }} · SKU {{ item.sku }}</p>
+                        </div>
+                        <span>₹{{ item.price }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="order-summary">
+                <h3>Order summary</h3>
+                <p>Subtotal: <strong>₹{{ '%.2f'|format(total) }}</strong></p>
+                <p>Estimated shipping and taxes calculated at checkout.</p>
+                <a class="primary-button" href="/checkout">Continue to Checkout</a>
+            </div>
+        {% else %}
+            <p>Your cart is empty. Browse our <a href="/">shop</a> to add items.</p>
+        {% endif %}
+    </section>
+{% endblock %}

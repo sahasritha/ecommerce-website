@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="hero">
+        <div>
+            <span class="eyebrow">Trusted shopping, delivered fast</span>
+            <h1>Discover premium accessories for every day.</h1>
+            <p>Shop curated pieces with honest reviews, clear pricing, and fast shipping.</p>
+            <div class="hero-actions">
+                <a class="primary-button" href="/product/1">Shop Bestsellers</a>
+                <a class="secondary-button" href="/cart">View Cart</a>
+            </div>
+        </div>
+    </section>
+
+    {% set home_products = products | selectattr('category', 'equalto', 'Home') | list %}
+    {% if home_products %}
+        <section class="home-decor-section">
+            <div class="section-title">
+                <h2>Home Decor Picks</h2>
+                <span>Curated for stylish interiors</span>
+            </div>
+            <div class="products-grid">
+                {% for product in home_products %}
+                    <article class="product-card">
+                        <img src="/static/images/{{ product.image }}" alt="{{ product.name }}">
+                        <div class="product-card-content">
+                            <span class="tag">{{ product.category }}</span>
+                            <h3>{{ product.name }}</h3>
+                            <p>{{ product.description }}</p>
+                            <div class="rating">★ {{ product.rating }} · {{ product.reviews|length }} reviews</div>
+                            <p class="price">₹{{ product.price }}</p>
+                            <a href="/product/{{ product.id }}">View product</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <section class="section-title">
+        <h2>{{ section_title }}</h2>
+        <span>{{ products|length }} products</span>
+    </section>
+
+    {% if products %}
+        <section class="products-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    <img src="/static/images/{{ product.image }}" alt="{{ product.name }}">
+                    <div class="product-card-content">
+                        <span class="tag">{{ product.category }}</span>
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description }}</p>
+                        <div class="rating">★ {{ product.rating }} · {{ product.reviews|length }} reviews</div>
+                        <p class="price">₹{{ product.price }}</p>
+                        <a href="/product/{{ product.id }}">View product</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p>No products match your search. Try a different keyword or category.</p>
+    {% endif %}
+{% endblock %}

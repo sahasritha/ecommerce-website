@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="login-page">
+        <div class="login-panel">
+            <div class="login-header">
+                <h1>Welcome back</h1>
+                <p>Log in to continue shopping and track your orders.</p>
+            </div>
+            {% if error_message %}
+                <div class="alert error">{{ error_message }}</div>
+            {% endif %}
+            <form action="/login" method="post" class="login-form">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="you@example.com" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="Enter your password" required>
+
+                <button type="submit" class="primary-button">Login</button>
+                <p class="login-note">Don’t have an account? <a href="/register">Create one</a>.</p>
+            </form>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop premium accessories and lifestyle essentials with fast shipping, trusted reviews, and secure checkout.">
+    <title>Ecommerce Website</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="brand-wrap">
+            <a class="logo" href="/">Ecommerce</a>
+            <span class="tagline">Everyday essentials, delivered fast.</span>
+        </div>
+
+        <form class="search-bar" action="/search" method="get">
+            <input type="search" name="q" placeholder="Search products, brands, categories" value="{{ query }}">
+            <select name="category">
+                {% for category in categories %}
+                    <option value="{{ category|lower }}" {% if category|lower == selected_category|lower %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Search</button>
+        </form>
+
+        <nav>
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/cart">Cart</a>
+            <a class="nav-link" href="/login">Login</a>
+            <a class="nav-link" href="/register">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        Secure checkout • Free shipping over ₹100 • Support 24/7
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

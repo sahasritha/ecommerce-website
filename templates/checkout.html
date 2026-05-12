@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="checkout-panel">
+        <div class="section-title">
+            <h2>Checkout</h2>
+        </div>
+
+        {% if cart %}
+            <p>Guest checkout is available. No account required to place your order.</p>
+            <div class="order-summary">
+                <h3>Order summary</h3>
+                <ul class="cart-list">
+                    {% for item in cart %}
+                        <li>
+                            <div>
+                                <strong>{{ item.name }}</strong>
+                                <p>{{ item.category }}</p>
+                            </div>
+                            <span>₹{{ item.price }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <p><strong>Total: ₹{{ '%.2f'|format(total) }}</strong></p>
+                <p>Pay with credit card, digital wallet, or cash on delivery.</p>
+                <button class="primary-button">Place order</button>
+            </div>
+        {% else %}
+            <p>Your cart is empty. Add items to checkout.</p>
+        {% endif %}
+    </section>
+{% endblock %}

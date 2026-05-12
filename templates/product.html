@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+    {% if product %}
+        <nav class="breadcrumbs">
+            <a href="/">Home</a> / <a href="/search?category={{ product.category|lower }}">{{ product.category }}</a> / <span>{{ product.name }}</span>
+        </nav>
+
+        <div class="product-detail-grid">
+            <div class="product-gallery">
+                <div class="product-gallery-main">
+                    <img src="/static/images/{{ product.images[0] }}" alt="{{ product.name }}">
+                </div>
+                <div class="thumbnail-row">
+                    {% for image in product.images %}
+                        <img src="/static/images/{{ image }}" alt="{{ product.name }}">
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="product-summary">
+                <h1>{{ product.name }}</h1>
+                <div class="meta">
+                    <span>SKU {{ product.sku }}</span>
+                    <span>Rating ★ {{ product.rating }}</span>
+                </div>
+                <p class="price">₹{{ product.price }}</p>
+                <p class="stock">{% if product.stock > 5 %}In stock{% elif product.stock > 0 %}Only {{ product.stock }} left!{% else %}Out of stock{% endif %}</p>
+                <p>{{ product.description }}</p>
+
+                <div class="button-row">
+                    <a class="primary-button" href="/add-to-cart/{{ product.id }}">Add to Cart</a>
+                    <a class="secondary-button" href="/checkout">Buy Now</a>
+                </div>
+
+                <div class="badge-list">
+                    <span class="badge">Secure payment</span>
+                    <span class="badge">Free returns</span>
+                    <span class="badge">Fast shipping</span>
+                </div>
+
+                <div class="reviews-summary">
+                    <h3>Customer reviews</h3>
+                    {% for review in product.reviews %}
+                        <div class="review-card">
+                            <strong>{{ review.name }}</strong>
+                            <span>Rating: {{ review.rating }}/5</span>
+                            <p>{{ review.comment }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <section class="related-section">
+            <div class="section-title">
+                <h2>You may also like</h2>
+            </div>
+            <div class="related-products">
+                {% for item in related_products %}
+                    <article class="product-card">
+                        <img src="/static/images/{{ item.image }}" alt="{{ item.name }}">
+                        <div class="product-card-content">
+                            <span class="tag">{{ item.category }}</span>
+                            <h3>{{ item.name }}</h3>
+                            <p class="rating">★ {{ item.rating }}</p>
+                            <p class="price">₹{{ item.price }}</p>
+                            <a href="/product/{{ item.id }}">View product</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% else %}
+        <p>Product not found.</p>
+    {% endif %}
+{% endblock %}
